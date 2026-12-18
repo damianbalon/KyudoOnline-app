@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KyudoOnLine.Pages.ClubPage"
+             Title="Członkowie Klubu">
+
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                         Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+
+    <!-- Toolbar -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem 
+             Order="Primary"
+             Priority="0"
+             Clicked="OnMoreClicked"
+             x:Name="MoreButton"
+             IconImageSource="{AppThemeBinding Light='more.png', Dark='more_dark.png'}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid Padding="16" RowSpacing="12">
+        <!-- Tryb: członkowie klubu -->
+        <Grid x:Name="ClubLayout">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Nagłówek -->
+            <Label Text="Lista członków klubu"
+                   Style="{StaticResource HeaderLabel}"
+                   Margin="0,8,0,16"/>
+
+            <!-- Lista członków -->
+            <CollectionView x:Name="MembersList"
+                Grid.Row="1"
+                SelectionMode="None"
+                ItemsLayout="VerticalList">
+
+                <CollectionView.EmptyView>
+                    <Label Text="Brak członków do wyświetlenia"
+                           Style="{StaticResource SecondaryLabel}"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,24" />
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Style="{StaticResource ClubMemberFrame}"
+                       BorderColor="{Binding BorderColor}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnItemTapped" CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+
+                                <!-- Lewa część: imię + ikony -->
+                                <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                    <!-- Imię -->
+                                    <Label Text="{Binding Name}"
+                                        Style="{StaticResource PrimaryLabel}"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        VerticalOptions="Center" />
+
+                                    <!-- Ikona admina -->
+                                    <Frame BackgroundColor="#FFD700"
+                                        Padding="4,2"
+                                        CornerRadius="10"
+                                        HasShadow="False"
+                                        IsVisible="{Binding IsAdmin}"
+                                        VerticalOptions="Center">
+                                        <Label Text="👑"
+                                            FontSize="14"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+                                    </Frame>
+
+                                    <!-- Ikona trenera -->
+                                    <Frame BackgroundColor="#90CAF9"
+                                        Padding="4,2"
+                                        CornerRadius="10"
+                                        IsVisible="{Binding IsTrainer}"
+                                        HasShadow="False"
+                                        VerticalOptions="Center">
+                                        <Label Text="🏹"
+                                            FontSize="14"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+                                    </Frame>
+                                </HorizontalStackLayout>
+
+                                <!-- Prawa część: przycisk ⋮ -->
+                                <Button Text="⋮"
+                                    Style="{StaticResource PrimaryLabel}"
+                                    FontSize="20"
+                                    Grid.Column="1"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="Transparent"
+                                    Padding="6,0"
+                                    IsVisible="{Binding IsMoreOptionsVisible}"
+                                    Clicked="OnMemberMoreOptionsClicked"
+                                    CommandParameter="{Binding .}"/>
+                            </Grid>
+
+
+                        </Frame>
+
+                        </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Akcje klubu -->
+            <StackLayout Grid.Row="2"
+                         Orientation="Vertical"
+                         Spacing="10"
+                         Margin="0,8,0,8">
+                <Button Text="Kalendarz klubu"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnGoToClubCalendar"/>
+
+                <Button Text="Czat klubu"
+                        Style="{StaticResource SecondaryButton}"
+                        Clicked="OnGoToClubChat"/>
+            </StackLayout>
+        </Grid>
+
+        <!-- Tryb: brak klubu -->
+        <StackLayout x:Name="JoinLayout"
+                     VerticalOptions="Center"
+                     HorizontalOptions="Center"
+                     Spacing="16"
+                     IsVisible="False">
+            <Label Text="Nie należysz do żadnego klubu"
+                   Style="{StaticResource HeaderLabel}" />
+
+            <Button Text="Dołącz do klubu"
+                    Style="{StaticResource PrimaryButton}"
+                    WidthRequest="220"
+                    Clicked="OnJoinClubClicked"/>
+
+            <Button Text="Stwórz klub"
+                    Style="{StaticResource SecondaryButton}"
+                    WidthRequest="220"
+                    Clicked="OnCreateClubClicked"/>
+        </StackLayout>
+    </Grid>
+</ContentPage>

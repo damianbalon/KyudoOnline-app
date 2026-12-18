@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="KyudoOnLine.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:KyudoOnLine"
+    xmlns:page="clr-namespace:KyudoOnLine.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutWidth="320"
+    Title="KyudoOnLine">
+
+    <!-- Gradientowe tło Flyout -->
+    <Shell.FlyoutBackground>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#F8F6F0" Offset="0.0" />
+            <GradientStop Color="#E8E5DA" Offset="0.5" />
+            <GradientStop Color="#D4CFC4" Offset="1.0" />
+        </LinearGradientBrush>
+    </Shell.FlyoutBackground>
+
+    <Shell.Resources>
+        <ResourceDictionary>
+
+            <!-- Styl etykiety -->
+            <Style TargetType="Label" x:Key="ZenMenuItemLabelStyle">
+                <Setter Property="TextColor" Value="#2C3E50" />
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="Margin" Value="10,10,0,10" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <!-- Styl siatki z wyborem -->
+            <Style TargetType="Grid" x:Key="FlyoutItemStyle">
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="#E8E5DA" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </Setter>
+            </Style>
+
+            <!-- Styl ramki kontenera -->
+            <Style TargetType="Border" x:Key="ZenBorderStyle">
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="BackgroundColor" Value="#C8A882" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="16" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="10,6" />
+            </Style>
+
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <!-- Nagłówek -->
+    <Shell.FlyoutHeaderTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="150">
+                <Label Text="鼓動"
+                    FontSize="42"
+                    FontFamily="KyudoFont"
+                    TextColor="#1A1A1A"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    FontAttributes="Bold"/>
+            </Grid>
+        </DataTemplate>
+    </Shell.FlyoutHeaderTemplate>
+
+    <!-- Szablon pozycji menu -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid Style="{StaticResource FlyoutItemStyle}">
+                <Border Style="{StaticResource ZenBorderStyle}">
+                    <Grid Padding="20,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="4"/>
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Pionowy akcent -->
+                        <BoxView Grid.Column="0"
+                              BackgroundColor="#C8A882"
+                              CornerRadius="2"
+                              VerticalOptions="Center"
+                              HeightRequest="30"/>
+
+                        <!-- Tekst pozycji -->
+                        <Label Grid.Column="1"
+                            Text="{Binding Title}"
+                            Style="{StaticResource ZenMenuItemLabelStyle}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+
+
+   
+    
+</Shell>

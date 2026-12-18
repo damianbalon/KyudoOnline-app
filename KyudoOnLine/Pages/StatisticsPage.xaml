@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:plt="clr-namespace:ScottPlot.Maui;assembly=ScottPlot.Maui"
+             xmlns:sliders="clr-namespace:Syncfusion.Maui.Sliders;assembly=Syncfusion.Maui.Sliders"
+             x:Class="KyudoOnLine.Pages.StatisticsPage"
+             Title="Statystyki"
+             xmlns:picker="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker">
+
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                 Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Sekcja: Wybór okresu -->
+            <Frame Style="{StaticResource PrimaryFrame}" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Okres analizy" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center"
+                           Style="{StaticResource PrimaryLabel}"/>
+
+                    <BoxView HeightRequest="1" 
+                             Color="{AppThemeBinding Light=#E0E0E0, Dark=#404040}" 
+                             Margin="0,5,0,10"/>
+
+                    <Grid ColumnDefinitions="Auto,*" 
+                          RowDefinitions="Auto,Auto" 
+                          ColumnSpacing="15" 
+                          RowSpacing="12">
+
+                        <Label Grid.Row="0" Grid.Column="0" 
+                               Text="Od:" 
+                               VerticalOptions="Center"
+                               Style="{StaticResource PrimaryLabel}"/>
+                        <DatePicker Grid.Row="0" Grid.Column="1"
+                                   x:Name="StartDatePicker" 
+                                   Format="yyyy-MM-dd"
+                                   DateSelected="OnDateSelected"
+                                   HorizontalOptions="Fill"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" 
+                               Text="Do:" 
+                               VerticalOptions="Center"
+                               Style="{StaticResource PrimaryLabel}"/>
+                        <DatePicker Grid.Row="1" Grid.Column="1"
+                                   x:Name="EndDatePicker" 
+                                   Format="yyyy-MM-dd"
+                                   DateSelected="OnDateSelected"
+                                   HorizontalOptions="Fill"/>
+                    </Grid>
+
+                    <Button Text="Załaduj dane" 
+                           Clicked="LoadDataClicked"
+                           HorizontalOptions="Fill"
+                           Margin="0,10,0,0"
+                           Style="{StaticResource PrimaryButton}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Sekcja: Wizualizacja trafień -->
+            <Frame Style="{StaticResource PrimaryFrame}" Padding="20">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Mapa trafień" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center"
+                           Style="{StaticResource PrimaryLabel}"/>
+
+                    <BoxView HeightRequest="1" 
+                             Color="{AppThemeBinding Light=#E0E0E0, Dark=#404040}" 
+                             Margin="0,5,0,10"/>
+
+                    <!-- Kontener dla heatmapy i tarczy -->
+                    <Frame HeightRequest="400" 
+                           WidthRequest="320" 
+                           HorizontalOptions="Center" 
+                           Padding="0"
+                           BorderColor="{AppThemeBinding Light=#D0D0D0, Dark=#505050}"
+                           CornerRadius="10"
+                           HasShadow="True">
+                        <Grid>
+                            <!-- Heatmapa -->
+                            <plt:MauiPlot x:Name="HeatmapPlot" 
+                                         HeightRequest="400" 
+                                         WidthRequest="320" 
+                                         IsVisible="True" 
+                                         ZIndex="0"/>
+
+                            <!-- Tarcza (GraphicsView) -->
+                            <GraphicsView x:Name="TargetView" 
+                                         HeightRequest="400" 
+                                         WidthRequest="320" 
+                                         ZIndex="1" 
+                                         InputTransparent="True"/>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Kontrola przezroczystości -->
+                    <VerticalStackLayout Spacing="8" Margin="0,15,0,0">
+                        <Label Text="Przezroczystość tarczy" 
+                               FontAttributes="Bold" 
+                               HorizontalOptions="Center"
+                               Style="{StaticResource PrimaryLabel}"/>
+
+                        <sliders:SfSlider x:Name="OpacitySlider"
+                                          Minimum="0.0"
+                                          Maximum="1.0"
+                                          Value="0.3"
+                                          StepSize="0.05"
+                                          WidthRequest="280"
+                                          HorizontalOptions="Center"
+                                          ValueChanged="OpacitySlider_ValueChanged"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Sekcja: Wyniki -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+
+                <!-- Statystyki trafień -->
+                <Frame Grid.Column="0" Style="{StaticResource PrimaryFrame}" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Statystyki trafień" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               Style="{StaticResource PrimaryLabel}"/>
+
+                        <BoxView HeightRequest="1" 
+                                 Color="{AppThemeBinding Light=#E0E0E0, Dark=#404040}" 
+                                 Margin="0,5"/>
+
+                        <Label x:Name="TotalShotsLabel" 
+                               Style="{StaticResource SecondaryLabel}"/>
+                        <Label x:Name="HitPercentageLabel" 
+                               Style="{StaticResource SecondaryLabel}"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Średnie oceny -->
+                <Frame Grid.Column="1" Style="{StaticResource PrimaryFrame}" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Średnie oceny Hasetsu" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               Style="{StaticResource PrimaryLabel}"/>
+
+                        <BoxView HeightRequest="1" 
+                                 Color="{AppThemeBinding Light=#E0E0E0, Dark=#404040}" 
+                                 Margin="0,5"/>
+
+                        <Label x:Name="AverageGradesLabel" 
+                               Style="{StaticResource SecondaryLabel}"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

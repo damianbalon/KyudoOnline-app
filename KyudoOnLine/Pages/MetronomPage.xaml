@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KyudoOnLine.Pages.MetronomPage"
+             Title="MetronomPage">
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                    Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+
+
+    <ScrollView>
+        <StackLayout Padding="25,40,25,25" Spacing="30">
+
+            <!-- Sekcja nagłówka z zen-owym designem -->
+            <StackLayout Spacing="15">
+                <!-- Główny tytuł z subtelnymi akcentami -->
+                <Label Text="拍子"
+                       FontSize="48"
+                       FontFamily="KyudoFont"
+                       TextColor="#1A1A1A"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"/>
+
+                <!-- Podtytuł z filozofią kyudo -->
+                <Label Text="Metronom"
+                       FontSize="16"
+                       TextColor="#666666"
+                       HorizontalOptions="Center"
+                       FontAttributes="Italic"/>
+
+                <!-- Delikatna linia separatora -->
+                <BoxView HeightRequest="2" 
+                         WidthRequest="60" 
+                         BackgroundColor="#C8A882"
+                         HorizontalOptions="Center"
+                         Margin="0,10,0,20"/>
+            </StackLayout>
+
+            <!-- Sekcja kontroli BPM -->
+            <Frame CornerRadius="20" 
+                   HasShadow="True"
+                   Padding="0"
+                   BackgroundColor="Transparent"
+                   Margin="0,0,0,20">
+                <Frame.Shadow>
+                    <Shadow Brush="#40000000" 
+                            Offset="0,4" 
+                            Radius="12" 
+                            Opacity="0.3"/>
+                </Frame.Shadow>
+
+                <Grid>
+                    <!-- Gradient tła dla karty -->
+                    <Frame CornerRadius="20" 
+                           BackgroundColor="Transparent"
+                           Padding="0">
+                        <Frame.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFFFFF" Offset="0.0" />
+                                <GradientStop Color="#F5F3F0" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Frame.Background>
+                    </Frame>
+
+                    <!-- Zawartość karty -->
+                    <StackLayout Padding="25,30" Spacing="25">
+                        <Label Text="TEMPO" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#C8A882"
+                               HorizontalOptions="Center"
+                               CharacterSpacing="2"/>
+
+                        <Slider x:Name="bpmSlider"
+                                Minimum="40"
+                                Maximum="208"
+                                Value="120"
+                                ValueChanged="OnBpmChanged"
+                                ThumbColor="#C8A882"
+                                MinimumTrackColor="#C8A882"
+                                MaximumTrackColor="#E8E5DA"/>
+
+                        <StackLayout Orientation="Horizontal" 
+                                     HorizontalOptions="Center" 
+                                     Spacing="20">
+                            <Label Text="40" 
+                                   FontSize="12" 
+                                   TextColor="#7F8C8D"/>
+                            <Label Text="{Binding Source={x:Reference bpmSlider}, Path=Value, StringFormat='{0:F0}'}"
+                                   FontSize="42"
+                                   FontAttributes="Bold"
+                                   TextColor="#2C3E50"
+                                   HorizontalOptions="Center"/>
+                            <Label Text="208" 
+                                   FontSize="12" 
+                                   TextColor="#7F8C8D"/>
+                        </StackLayout>
+
+                        <Label Text="uderzenia na minutę"
+                               FontSize="12"
+                               TextColor="#7F8C8D"
+                               HorizontalOptions="Center"
+                               FontAttributes="Italic"/>
+                    </StackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- Przycisk Start/Stop -->
+            <Frame CornerRadius="25" 
+                   HasShadow="True"
+                   Padding="0"
+                   BackgroundColor="Transparent"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,20">
+                <Frame.Shadow>
+                    <Shadow Brush="#40000000" 
+                            Offset="0,6" 
+                            Radius="15" 
+                            Opacity="0.25"/>
+                </Frame.Shadow>
+
+                <!-- Gradient dla przycisku -->
+                <Frame CornerRadius="25" 
+                       Padding="0">
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#C8A882" Offset="0.0" />
+                            <GradientStop Color="#B8956F" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Frame.Background>
+
+                    <Button x:Name="startButton"
+                            Text="ROZPOCZNIJ"
+                            Clicked="OnStartStopClicked"
+                            WidthRequest="160"
+                            HeightRequest="50"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            BackgroundColor="Transparent"
+                            BorderWidth="0"/>
+                </Frame>
+            </Frame>
+
+            <!-- Wizualny wskaźnik rytmu -->
+            <Frame CornerRadius="25" 
+                   HasShadow="True"
+                   Padding="0"
+                   BackgroundColor="Transparent"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,20">
+                <Frame.Shadow>
+                    <Shadow Brush="#40000000" 
+                            Offset="0,4" 
+                            Radius="12" 
+                            Opacity="0.3"/>
+                </Frame.Shadow>
+
+                <Grid>
+                    <!-- Gradient tła dla wskaźnika -->
+                    <Frame CornerRadius="25" 
+                           BackgroundColor="Transparent"
+                           Padding="0">
+                        <Frame.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFFFFF" Offset="0.0" />
+                                <GradientStop Color="#F8F6F0" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Frame.Background>
+                    </Frame>
+
+                    <StackLayout Padding="40" Spacing="20">
+                        <!-- Główny wskaźnik w stylu zen -->
+                        <Frame CornerRadius="80" 
+                               HasShadow="False"
+                               Padding="20"
+                               WidthRequest="160"
+                               HeightRequest="160"
+                               HorizontalOptions="Center"
+                               BackgroundColor="#F8F6F0">
+
+                            <BoxView x:Name="indicator"
+                                     BackgroundColor="#C8A882"
+                                     WidthRequest="120"
+                                     HeightRequest="120"
+                                     CornerRadius="60"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     Scale="1"/>
+                        </Frame>
+
+                        <!-- Status indicator w stylu minimalistycznym -->
+                        <StackLayout Orientation="Horizontal" 
+                                     HorizontalOptions="Center" 
+                                     Spacing="10">
+                            <Ellipse Fill="#C8A882" 
+                                     WidthRequest="8" 
+                                     HeightRequest="8"/>
+                            <Label Text="GOTOWY DO ĆWICZENIA" 
+                                   FontSize="11" 
+                                   TextColor="#7F8C8D"
+                                   CharacterSpacing="1"
+                                   FontAttributes="Italic"/>
+                        </StackLayout>
+                    </StackLayout>
+                </Grid>
+            </Frame>
+
+
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

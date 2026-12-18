@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<TabbedPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KyudoOnLine.Pages.TrainingTabbedPage"
+             Title="TrainingTabbedPage"
+             xmlns:android="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific;assembly=Microsoft.Maui.Controls"
+            android:TabbedPage.ToolbarPlacement="Bottom"
+            BarBackgroundColor="{AppThemeBinding Light=#FFF9F0, Dark=#1E1E1E}"
+             BarTextColor="{AppThemeBinding Light=Black, Dark=#FFF9F0}"
+            SelectedTabColor="{AppThemeBinding Light=Black, Dark=#FFF9F0}"
+             UnselectedTabColor="{AppThemeBinding Light=#555555, Dark=#BBBBBB}">
+
+</TabbedPage>

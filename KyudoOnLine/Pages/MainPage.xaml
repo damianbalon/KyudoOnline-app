@@ -1,0 +1,96 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KyudoOnLine.MainPage"
+             xmlns:page="clr-namespace:KyudoOnLine.Pages"             
+             Title="Strona główna">
+
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                     Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+    
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="70" />
+            <!-- Pasek dolny -->
+        </Grid.RowDefinitions>
+
+        <!-- Główna zawartość -->
+        <VerticalStackLayout Grid.Row="0" Padding="20" Spacing="15">
+
+            <!-- Ramka z datą -->
+            <Frame Style="{StaticResource PrimaryFrame}"
+                   HorizontalOptions="Fill"
+                   VerticalOptions="Start">
+                <Label x:Name="TodayDateLabel"
+                       Style="{StaticResource HeaderLabel}"/>
+            </Frame>
+
+            <!-- Ramka z najbliższym treningiem -->
+            <Frame Style="{StaticResource PrimaryFrame}"
+                   HorizontalOptions="Fill"
+                   VerticalOptions="Start">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Najbliższy trening"
+                           Style="{StaticResource HeaderLabel}" 
+                           FontSize="20"/>
+
+                    <Label x:Name="NextTrainingLabel"
+                           Style="{StaticResource PrimaryLabel}"
+                           FontSize="18"
+                           HorizontalOptions="Center"/>
+
+                    <Label x:Name="TrainingLocationLabel"
+                           Style="{StaticResource PrimaryLabel}"
+                           FontSize="18"
+                           HorizontalOptions="Center"/>
+
+                    <!-- Przycisk -->
+                    <Button x:Name="GoToTrainingButton"
+                            Text="Przejdź do treningu"
+                            IsVisible="False"
+                            Clicked="GoToTrainingButton_Clicked"
+                            Style="{StaticResource PrimaryButton}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Statystyki ocen -->
+<Frame Style="{StaticResource PrimaryFrame}"
+       HorizontalOptions="Fill"
+       VerticalOptions="Start">
+    <VerticalStackLayout>
+        <Label Text="Najniższa średnia ocena (ostatni miesiąc)" 
+               Style="{StaticResource HeaderLabel}" FontSize="18"/>
+        <Label x:Name="LowestGradeLabel"
+               Style="{StaticResource PrimaryLabel}" FontSize="16"/>
+    </VerticalStackLayout>
+</Frame>
+
+<Frame Style="{StaticResource PrimaryFrame}"
+       HorizontalOptions="Fill"
+       VerticalOptions="Start">
+    <VerticalStackLayout>
+        <Label Text="Najwyższa średnia ocena (ostatni miesiąc)" 
+               Style="{StaticResource HeaderLabel}" FontSize="18"/>
+        <Label x:Name="HighestGradeLabel"
+               Style="{StaticResource PrimaryLabel}" FontSize="16"/>
+    </VerticalStackLayout>
+</Frame>
+
+<Frame Style="{StaticResource PrimaryFrame}"
+       HorizontalOptions="Fill"
+       VerticalOptions="Start">
+    <VerticalStackLayout>
+        <Label Text="Największy spadek oceny (ostatni miesiąc)" 
+               Style="{StaticResource HeaderLabel}" FontSize="18"/>
+        <Label x:Name="DropGradeLabel"
+               Style="{StaticResource PrimaryLabel}" FontSize="16"/>
+    </VerticalStackLayout>
+</Frame>
+
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

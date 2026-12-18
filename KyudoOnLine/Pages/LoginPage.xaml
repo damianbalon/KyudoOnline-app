@@ -1,0 +1,82 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KyudoOnLine.LoginPage"
+             Title="Login">
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                        Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+
+    <ScrollView>
+        <Grid RowDefinitions="*,Auto" 
+              Padding="20"
+              MinimumHeightRequest="400">
+
+            <VerticalStackLayout Grid.Row="0"
+                               Spacing="40"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"
+                               MaximumWidthRequest="400">
+
+                <VerticalStackLayout Spacing="16">
+                    <Image Source="archer.png"
+                          WidthRequest="120"
+                          HeightRequest="120"
+                          Aspect="AspectFit"
+                          Opacity="0.85"
+                          HorizontalOptions="Center"
+                          Margin="0,0,0,16" />
+
+                    <Label Text="Kyudo Online"
+                          Style="{StaticResource HeaderLabel}"
+                          HorizontalTextAlignment="Center"
+                          Margin="0,0,0,24" />
+
+                    <Entry x:Name="EmailEntry"
+                          Placeholder="Email"
+                          Keyboard="Email"
+                          Style="{StaticResource PrimaryEntry}"
+                          MaxLength="100"
+                          HeightRequest="48"
+                          WidthRequest="200"
+                          VerticalOptions="Start" />
+
+                    <Entry x:Name="PasswordEntry"
+                          Placeholder="Hasło"
+                          IsPassword="True"
+                          Style="{StaticResource PrimaryEntry}"
+                          MaxLength="100"
+                          HeightRequest="48"
+                           WidthRequest="200"
+                          VerticalOptions="Start" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="12">
+                    <Button Text="Zaloguj"
+                           Clicked="OnLoginClicked"
+                           Style="{StaticResource PrimaryButton}"
+                           HeightRequest="48" />
+
+                    <Button Text="Zaloguj przez Google"
+                           Clicked="OnLoginWithGoogleClicked"
+                           Style="{StaticResource SecondaryButton}"
+                           HeightRequest="48" />
+
+                    <Button Text="Rejestracja"
+                           Clicked="OnGoToRegisterClicked"
+                           Style="{StaticResource SecondaryButton}"
+                           HeightRequest="48" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <Label Grid.Row="1"
+                  Text="真・善・美"
+                  Style="{StaticResource SecondaryLabel}"
+                  FontSize="24"
+                  Opacity="0.6"
+                  HorizontalOptions="Center"
+                  VerticalOptions="End"
+                  Margin="0,16,0,8" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

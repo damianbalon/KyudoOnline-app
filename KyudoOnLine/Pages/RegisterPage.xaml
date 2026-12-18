@@ -1,0 +1,45 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KyudoOnLine.RegisterPage"
+             Title="Rejestracja">
+
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                     Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,30" VerticalOptions="Center">
+
+            <Label Text="Utwórz nowe konto"
+                   FontSize="32"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light={StaticResource MyTextPrimary}, Dark={StaticResource MyTextPrimaryDark}}"/>
+
+            <!-- Entry style -->
+            <Entry x:Name="UserNameEntry" 
+                   Placeholder="Nazwa użytkownika" 
+                   FontSize="18"
+                   Style="{StaticResource PrimaryEntry}"/>
+
+            <Entry x:Name="EmailEntry" 
+                   Placeholder="Email" 
+                   Keyboard="Email"
+                   FontSize="18"
+                   Style="{StaticResource PrimaryEntry}"/>
+
+            <Entry x:Name="PasswordEntry" 
+                   Placeholder="Hasło" 
+                   IsPassword="True"
+                   FontSize="18"
+                   Style="{StaticResource PrimaryEntry}"/>
+
+            <!-- Przycisk rejestracji -->
+            <Button Text="Zarejestruj się" 
+                    Clicked="OnRegisterClicked" 
+                    Style="{StaticResource PrimaryButton}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

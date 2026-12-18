@@ -1,0 +1,84 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KyudoOnLine.Pages.ClubChatPage"
+             Title="Komunikacja Klubu">
+
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                         Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+
+    <Grid RowSpacing="10" Padding="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Lista grup wiadomości -->
+        <CollectionView x:Name="MessagesList"
+                        Grid.Row="0"
+                        ItemsLayout="VerticalList"
+                        VerticalScrollBarVisibility="Always">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource ChatMessageFrame}">
+                        <StackLayout>
+                            <!-- Nagłówek: avatar, nazwa, czas -->
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6" Margin="0,0,0,5">
+                                <!-- Avatar -->
+                                <Frame WidthRequest="32"
+                                       HeightRequest="32"
+                                       CornerRadius="16"
+                                       HasShadow="False"
+                                       Padding="0"
+                                       VerticalOptions="Center"
+                                       Grid.Column="0">
+                                    <Image Source="{Binding AuthorAvatarUrl}"
+                                           Aspect="AspectFill"/>
+                                </Frame>
+
+                                <!-- Nazwa autora -->
+                                <Label Text="{Binding AuthorName}"
+                                       Style="{StaticResource ChatAuthorLabel}"
+                                       VerticalOptions="Center"
+                                       Grid.Column="1"/>
+
+                                <!-- Czas -->
+                                <Label Text="{Binding FirstMessageTime, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
+                                       Style="{StaticResource ChatTimeLabel}"
+                                       VerticalOptions="Center"
+                                       Grid.Column="2"/>
+                            </Grid>
+
+                            <!-- lista wiadomości -->
+                            <CollectionView ItemsSource="{Binding Messages}"
+                                            ItemsLayout="VerticalList"
+                                            Margin="0,5,0,0">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Label Text="{Binding Message}"
+                                               Style="{StaticResource ChatTextLabel}"/>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Wysyłanie -->
+        <StackLayout Grid.Row="1"
+                     Orientation="Horizontal"
+                     Spacing="10"
+                     Padding="0,5,0,5">
+            <Entry x:Name="MessageEntry"
+                   Style="{StaticResource ChatEntry}"
+                   Placeholder="Napisz wiadomość..."
+                   HorizontalOptions="FillAndExpand"/>
+            <Button Text="Wyślij"
+                    Style="{StaticResource ChatSendButton}"
+                    Clicked="OnSendMessage"/>
+        </StackLayout>
+    </Grid>
+</ContentPage>

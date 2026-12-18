@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:syncfusion="clr-namespace:Syncfusion.Maui.Popup;assembly=Syncfusion.Maui.Popup"
+    xmlns:syncfusionCalendar="clr-namespace:Syncfusion.Maui.Calendar;assembly=Syncfusion.Maui.Calendar"
+    x:Class="KyudoOnLine.TrainingCalendar"
+    Title="Kalendarz treningów">
+
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                    Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+
+
+    <Grid Padding="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Nawigacja daty -->
+        <HorizontalStackLayout HorizontalOptions="Center"
+                       VerticalOptions="Start"
+                       Margin="0,5,0,10"
+                       Spacing="10">
+            <Button Text="&lt;&lt;"  
+            Clicked="PrevDayButton_Clicked"
+            WidthRequest="50"
+            HeightRequest="40"
+            CornerRadius="8"
+             Style="{StaticResource SecondaryButton}"/>
+
+            <Frame x:Name="DateFrame"
+                Style="{StaticResource PrimaryFrame}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                HeightRequest="60"
+                WidthRequest="220">
+                    <Label x:Name="DateLabel"
+                        Style="{StaticResource HeaderLabel}"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        FontSize="20"
+                        FontAutoScalingEnabled="True"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="1"/>
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="DateFrame_Tapped"/>
+                </Frame.GestureRecognizers>
+            </Frame>
+
+
+
+            <Button Text="&gt;&gt;" 
+            Clicked="NextDayButton_Clicked"
+            WidthRequest="50"
+            HeightRequest="40"
+            CornerRadius="8"
+               Style="{StaticResource SecondaryButton}"/>
+        </HorizontalStackLayout>
+
+        <!-- Lista treningów -->
+        <Frame Grid.Row="1"
+               Style="{StaticResource PrimaryFrame}"
+               Padding="15"
+               Margin="0,-200,0,0"
+               HeightRequest="400"
+               VerticalOptions="Start">
+
+            <Grid RowSpacing="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Dodaj trening -->
+                <Frame Style="{StaticResource PrimaryFrame}"
+                       CornerRadius="12"
+                       Padding="15,8"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Start"
+                       Margin="0,0,0,5"
+                       HasShadow="True"
+                       Grid.Row="0">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFrameTapped"/>
+                    </Frame.GestureRecognizers>
+                    <StackLayout>
+                        <Label Text="Dodaj Trening"
+                               Style="{StaticResource PrimaryLabel}"
+                               FontAttributes="Bold"/>
+                    </StackLayout>
+                </Frame>
+
+                <Label Text="Harmonogram treningów"
+                       Style="{StaticResource PrimaryLabel}"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,5"
+                       Grid.Row="1"/>
+
+                <ScrollView Grid.Row="2"
+                            VerticalOptions="Start">
+                    <StackLayout x:Name="TrainingEventsLayout" Spacing="8">
+                        <Label Text="Brak zaplanowanych treningów na wybrany dzień."
+                               Style="{StaticResource SecondaryLabel}"
+                               FontSize="14"
+                               HorizontalOptions="Center"
+                               VerticalOptions="CenterAndExpand"
+                               IsVisible="True"
+                               x:Name="EmptyStateLabel"/>
+                    </StackLayout>
+                </ScrollView>
+            </Grid>
+        </Frame>
+
+        <!-- Popup z kalendarzem -->
+        <syncfusion:SfPopup x:Name="CalendarPopup"
+                           IsOpen="False"
+                           ShowCloseButton="True"
+                           ShowHeader="True"
+                           HeaderTitle="Wybierz datę"
+                           ShowFooter="True"
+                           AnimationMode="Zoom"
+                           HeightRequest="400"
+                           WidthRequest="320"
+                           HeaderHeight="50"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           >
+            <syncfusion:SfPopup.HeaderTemplate>
+                <DataTemplate>
+                    <Grid BackgroundColor="#E8E8E8" Padding="15,0">
+                        <Label Text="Wybierz datę" 
+                               TextColor="Black" 
+                               FontAttributes="Bold" 
+                               FontSize="18" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </syncfusion:SfPopup.HeaderTemplate>
+            <syncfusion:SfPopup.FooterTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" BackgroundColor="#E8E8E8">
+                        <Button Text="Dzisiaj" 
+                                Clicked="TodayButton_Clicked"
+                                BackgroundColor="#E8E8E8"
+                                TextColor="Black"
+                                CornerRadius="8"
+                                HorizontalOptions="Center"
+                                WidthRequest="120"
+                                HeightRequest="40"/>
+                    </Grid>
+                </DataTemplate>
+            </syncfusion:SfPopup.FooterTemplate>
+        </syncfusion:SfPopup>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KyudoOnLine.Pages.ProfilePage"
+             Title="Profil">
+    
+    <ContentPage.Background>
+        <AppThemeBinding Light="{StaticResource MyBackgroundGradient}"
+                    Dark="{StaticResource MyBackgroundDarkGradient}" />
+    </ContentPage.Background>
+
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="25">
+
+            <!-- Avatar Section -->
+            <StackLayout HorizontalOptions="Center" Spacing="15">
+                <Border HeightRequest="150" WidthRequest="150"
+                     BackgroundColor="White"
+                     Stroke="#2F4F4F" StrokeThickness="1"
+                        Padding="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="75"/>
+                    </Border.StrokeShape>
+
+                    <Grid>
+                        <Image x:Name="AvatarImage" Aspect="AspectFill" IsVisible="False" />
+                        <Label x:Name="DefaultAvatarIcon"
+                            Text="👤" FontSize="60"
+                             HorizontalOptions="Center" VerticalOptions="Center"
+                            TextColor="#2F4F4F" IsVisible="True" />
+                    </Grid>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAvatarTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+
+                <!-- Camera icon when in edit mode -->
+                <Frame x:Name="CameraIcon"
+                       BackgroundColor="#2F4F4F"
+                       CornerRadius="15"
+                       HeightRequest="30"
+                       WidthRequest="30"
+                       HasShadow="True"
+                       Padding="0"
+                       IsVisible="False"
+                       HorizontalOptions="Center"
+                       Margin="0,-40,0,0">
+                    <Label Text="📷"
+                           FontSize="16"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Frame>
+            </StackLayout>
+
+            <!-- Profile Info Section -->
+            <StackLayout Spacing="20">
+
+                <!-- Name -->
+                <StackLayout x:Name="NameDisplaySection">
+                    <Label x:Name="NameLabel"
+                            Style="{StaticResource HeaderLabel}" />
+                </StackLayout>
+
+                <StackLayout x:Name="NameEditSection" IsVisible="False">
+                    <Label Text="Nazwa:" 
+                            Style="{StaticResource HeaderLabel}" />
+                    <Entry x:Name="NameEntry"
+                           Style="{StaticResource PrimaryEntry}" />
+                </StackLayout>
+
+                <!-- Rank -->
+                <StackLayout x:Name="RankDisplaySection">
+                    <Label x:Name="RankLabel"
+                            Style="{StaticResource PrimaryLabel}"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+
+                <StackLayout x:Name="RankEditSection" IsVisible="False">
+                    <Label Text="Ranga:" 
+                            Style="{StaticResource PrimaryLabel}"
+                            HorizontalOptions="Center"/>
+                    <Picker x:Name="RankPicker"
+                              Style="{StaticResource PrimaryEntry}" ></Picker>
+                </StackLayout>
+
+                <!-- Description -->
+                <StackLayout Spacing="10">
+                    <Label Text="O mnie:" 
+                            Style="{StaticResource SecondaryLabel}"
+                            />
+
+                    <StackLayout x:Name="DescriptionDisplaySection">
+                        <Frame 
+                            Style="{StaticResource PrimaryFrame}">
+                            <Label x:Name="DescriptionLabel"
+                             Style="{StaticResource SecondaryLabel}"
+                            />
+                        </Frame>
+                    </StackLayout>
+
+                    <StackLayout x:Name="DescriptionEditSection" IsVisible="False">
+                        <Editor x:Name="DescriptionEditor"
+                                Placeholder="Napisz coś o sobie..."
+                                  Style="{StaticResource PrimaryEntry}" />
+                    </StackLayout>
+                </StackLayout>
+            </StackLayout>
+
+            <!-- Action Buttons -->
+            <StackLayout Spacing="15" Margin="0,30,0,20">
+
+                <!-- Edit Button (when not editing) -->
+                <Button x:Name="EditButton"
+                        Text="Edytuj profil"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnEditClicked" />
+
+                <!-- Save and Cancel Buttons (when editing) -->
+                <StackLayout x:Name="EditButtonsSection" IsVisible="False" Spacing="10">
+                    <Button x:Name="SaveButton"
+                            Text="Zapisz zmiany"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="OnSaveClicked" />
+
+                    <Button x:Name="CancelButton"
+                            Text="Anuluj"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="OnCancelClicked" />
+                </StackLayout>
+            </StackLayout>
+            <Button x:Name="LogoutButton"
+                Text="Wyloguj"
+                Clicked="LogoutButton_Clicked"
+                Style="{StaticResource SecondaryButton}" 
+                HorizontalOptions="Center"
+                Margin="0,20,0,0"/>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
